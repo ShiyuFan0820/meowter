@@ -21,6 +21,9 @@ A little cat in your macOS menu bar that shows how much of your Claude plan you 
 4. **Sign in from the menu.** If the Claude Code sign-in has expired, the menu shows **Sign In to Claude…**, which opens the browser sign-in. No terminal needed.
 5. **The cat notices where you are.** In the Claude desktop app the cat is solid; in any other app it turns grey with a 💢. With two screens, the cat on the screen you are not using is the angry one.
 
+   <p align="center"><img src="docs/img/cat-moods.png" alt="Calm cat in Claude, angry cat in other apps" width="460"></p>
+
+
 ## How to use it
 
 1. Download or clone this repo.
@@ -88,6 +91,9 @@ Your sign-in stays in your own Keychain. The app only talks to `api.anthropic.co
 3. <strong>自己更新。</strong>每 5 分钟刷新一次，登录令牌快过期时自己续上。
 4. <strong>菜单里直接登录。</strong>Claude Code 的登录过期时，菜单里出现「Sign In to Claude…」，点了打开浏览器登录，不用开终端。
 5. <strong>小猫知道你在哪。</strong>在 Claude 桌面程序里小猫是实心的；切到别的程序，小猫变灰、头上冒 💢。接两块屏时，你没在用的那块屏上的小猫是生气的。
+
+   <p align="center"><img src="docs/img/zh/cat-moods.png" alt="在 Claude 里小猫是实心的，切到别的程序小猫生气" width="460"></p>
+
 
 ## 使用方法
 
