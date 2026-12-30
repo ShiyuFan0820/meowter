@@ -1,10 +1,10 @@
-# Claude Usage Bar
+# Purrcent 🐱
 
 <a name="en"></a>**English** | [中文](#zh)
 
-A small macOS menu bar app that shows how much of your Claude plan you have used: the current session and the current week, as `7%/1%`.
+A little cat in your macOS menu bar that shows how much of your Claude plan you have used: the current session and the current week, as `7%/1%`. Purr + percent.
 
-![Menu bar and menu](docs/img/menu.png)
+<p align="center"><img src="docs/img/menu.png" alt="Menu bar and menu" width="460"></p>
 
 > This is an unofficial tool. It reads the same usage numbers as Claude Code's `/usage` command, from an endpoint that is not publicly documented, so it may stop working if that changes.
 
@@ -20,22 +20,21 @@ A small macOS menu bar app that shows how much of your Claude plan you have used
 3. **Updates on its own.** It refreshes every 5 minutes and renews the sign-in token when it is about to expire.
 4. **Sign in from the menu.** If the Claude Code sign-in has expired, the menu shows **Sign In to Claude…**, which opens the browser sign-in. No terminal needed.
 5. **The cat notices where you are.** In the Claude desktop app the cat is solid; in any other app it turns grey with a 💢. With two screens, the cat on the screen you are not using is the angry one.
-6. **Works with menu bar managers.** If the menu bar manager Thaw hides the icon, the app draws it next to Thaw's own icons instead.
 
 ## How to use it
 
 1. Download or clone this repo.
-2. Run `./install.sh`. It compiles the app to `~/Applications/Claude Usage Bar.app` and starts it at login.
-3. The icon appears in the menu bar. Run `./install.sh` again after you change the code.
+2. Run `./install.sh`. It compiles the app to `~/Applications/Purrcent.app` and starts it at login.
+3. The cat appears in the menu bar. Run `./install.sh` again after you change the code.
 
 To uninstall:
 
 ```bash
-launchctl bootout "gui/$(id -u)/local.claude-usage-bar"
+launchctl bootout "gui/$(id -u)/local.purrcent"
 ```
 
 ```bash
-rm -rf ~/Applications/"Claude Usage Bar.app" ~/Library/LaunchAgents/local.claude-usage-bar.plist
+rm -rf ~/Applications/Purrcent.app ~/Library/LaunchAgents/local.purrcent.plist
 ```
 
 ## How it works
@@ -51,8 +50,8 @@ rm -rf ~/Applications/"Claude Usage Bar.app" ~/Library/LaunchAgents/local.claude
 
 ## Notes / Issues recorded
 
-- **The icon disappeared with a menu bar manager.** On macOS 27, Thaw (Standard hiding) can stop the system drawing icons it has not placed, without telling the app. The app now checks whether Thaw is running and, if so, draws a small floating window next to Thaw's icons.
-- **Thaw marked the icon as "stranded".** Thaw recognises icons by their window title, and the title used to be the changing percentage. The text is now drawn into the image and the title is left empty.
+- **Staying signed in.** Each refresh token works only once, so if the renewed sign-in is not saved, the sign-in is lost. The app saves the new token back to the Keychain every time it renews, so Claude Code and the app both stay signed in.
+- **No Keychain prompts.** The app reads and writes the Keychain through `/usr/bin/security` and shares the sign-in with Claude Code, so no Keychain permission box appears.
 - **Accessibility permission reset after every rebuild.** Ad-hoc signatures change on each build. `install.sh` signs with a fixed local certificate if you have one, so the permission survives reinstalls.
 
 ## Privacy
@@ -67,13 +66,13 @@ Your sign-in stays in your own Keychain. The app only talks to `api.anthropic.co
 
 <a name="zh"></a>
 
-# Claude Usage Bar
+# Purrcent 喵量 🐱
 
 [English](#en) | <strong>中文</strong>
 
-一个 macOS 菜单栏小工具，显示你的 Claude 套餐用了多少：当前会话和本周，写成 `7%/1%`。
+蹲在 macOS 菜单栏里的一只小猫，告诉你 Claude 套餐用了多少：当前会话和本周，写成 `7%/1%`。
 
-![菜单栏和菜单](docs/img/menu.png)
+<p align="center"><img src="docs/img/menu.png" alt="菜单栏和菜单" width="460"></p>
 
 > 这是非官方工具。它读的用量和 Claude Code 的 `/usage` 命令一样，来自一个没有公开文档的接口；接口变了就可能用不了。
 
@@ -89,22 +88,21 @@ Your sign-in stays in your own Keychain. The app only talks to `api.anthropic.co
 3. <strong>自己更新。</strong>每 5 分钟刷新一次，登录令牌快过期时自己续上。
 4. <strong>菜单里直接登录。</strong>Claude Code 的登录过期时，菜单里出现「Sign In to Claude…」，点了打开浏览器登录，不用开终端。
 5. <strong>小猫知道你在哪。</strong>在 Claude 桌面程序里小猫是实心的；切到别的程序，小猫变灰、头上冒 💢。接两块屏时，你没在用的那块屏上的小猫是生气的。
-6. <strong>和菜单栏管理工具一起用。</strong>菜单栏管理工具 Thaw 把图标藏掉时，小工具改成贴着 Thaw 的图标自己画出来。
 
 ## 使用方法
 
 1. 下载或克隆这个仓库。
-2. 运行 `./install.sh`：编译成 `~/Applications/Claude Usage Bar.app`，并设成登录时自动启动。
+2. 运行 `./install.sh`：编译成 `~/Applications/Purrcent.app`，并设成登录时自动启动。
 3. 菜单栏出现小猫。改了代码后再运行一次 `./install.sh` 就行。
 
 卸载：
 
 ```bash
-launchctl bootout "gui/$(id -u)/local.claude-usage-bar"
+launchctl bootout "gui/$(id -u)/local.purrcent"
 ```
 
 ```bash
-rm -rf ~/Applications/"Claude Usage Bar.app" ~/Library/LaunchAgents/local.claude-usage-bar.plist
+rm -rf ~/Applications/Purrcent.app ~/Library/LaunchAgents/local.purrcent.plist
 ```
 
 ## 工作流程
@@ -120,8 +118,8 @@ rm -rf ~/Applications/"Claude Usage Bar.app" ~/Library/LaunchAgents/local.claude
 
 ## 问题记录
 
-- <strong>装了菜单栏管理工具后图标不见了。</strong>macOS 27 上，Thaw（Standard 隐藏方式）开着时，系统会悄悄不画它没排进去的图标，也不告诉程序。现在小工具会看 Thaw 在不在运行，在的话就贴着 Thaw 的图标自己画一个小浮窗。
-- <strong>Thaw 把图标标成「stranded」。</strong>Thaw 按图标窗口的标题认图标，原来标题就是一直在变的百分比。现在文字画进图片里，标题留空。
+- <strong>保持登录。</strong>每个续期令牌只能用一次，续上之后不保存，登录就丢了。所以每次续上都把新令牌写回钥匙串，Claude Code 和小工具都保持登录。
+- <strong>不弹钥匙串授权框。</strong>通过 `/usr/bin/security` 读写钥匙串，和 Claude Code 共用同一份登录，所以不会弹钥匙串授权框。
 - <strong>每次重新编译，辅助功能权限都要重开。</strong>临时签名每次编译都变。`install.sh` 有固定的本机证书时就用它签，重装后权限还在。
 
 ## 隐私

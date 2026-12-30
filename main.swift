@@ -323,7 +323,7 @@ func clickTapCallback(_ proxy: CGEventTapProxy, _ type: CGEventType, _ event: CG
         let trusted = AXIsProcessTrusted()
         if trusted != lastTrusted {
             lastTrusted = trusted
-            let dir = NSHomeDirectory() + "/Library/Application Support/claude-usage-bar"
+            let dir = NSHomeDirectory() + "/Library/Application Support/purrcent"
             try? "\(Date()) accessibility=\(trusted)\n".write(toFile: dir + "/status.txt", atomically: true, encoding: .utf8)
         }
         if thawRunning { installClickTap() }
