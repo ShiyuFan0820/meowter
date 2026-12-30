@@ -1,8 +1,8 @@
-# Purrcent 🐱
+# Meowter 🐱
 
 <a name="en"></a>**English** | [中文](#zh)
 
-A little cat in your macOS menu bar that shows how much of your Claude plan you have used: the current session and the current week, as `7%/1%`. Purr + percent.
+A little cat in your macOS menu bar that shows how much of your Claude plan you have used: the current session and the current week, as `7%/1%`. Meow + meter.
 
 <p align="center"><img src="docs/img/menu.png" alt="Menu bar and menu" width="460"></p>
 
@@ -27,17 +27,17 @@ A little cat in your macOS menu bar that shows how much of your Claude plan you 
 ## How to use it
 
 1. Download or clone this repo.
-2. Run `./install.sh`. It compiles the app to `~/Applications/Purrcent.app` and starts it at login.
+2. Run `./install.sh`. It compiles the app to `~/Applications/Meowter.app` and starts it at login.
 3. The cat appears in the menu bar. Run `./install.sh` again after you change the code.
 
 To uninstall:
 
 ```bash
-launchctl bootout "gui/$(id -u)/local.purrcent"
+launchctl bootout "gui/$(id -u)/local.meowter"
 ```
 
 ```bash
-rm -rf ~/Applications/Purrcent.app ~/Library/LaunchAgents/local.purrcent.plist
+rm -rf ~/Applications/Meowter.app ~/Library/LaunchAgents/local.meowter.plist
 ```
 
 ## How it works
@@ -69,7 +69,7 @@ Your sign-in stays in your own Keychain. The app only talks to `api.anthropic.co
 
 <a name="zh"></a>
 
-# Purrcent 喵量 🐱
+# Meowter 喵表 🐱
 
 [English](#en) | <strong>中文</strong>
 
@@ -98,17 +98,17 @@ Your sign-in stays in your own Keychain. The app only talks to `api.anthropic.co
 ## 使用方法
 
 1. 下载或克隆这个仓库。
-2. 运行 `./install.sh`：编译成 `~/Applications/Purrcent.app`，并设成登录时自动启动。
+2. 运行 `./install.sh`：编译成 `~/Applications/Meowter.app`，并设成登录时自动启动。
 3. 菜单栏出现小猫。改了代码后再运行一次 `./install.sh` 就行。
 
 卸载：
 
 ```bash
-launchctl bootout "gui/$(id -u)/local.purrcent"
+launchctl bootout "gui/$(id -u)/local.meowter"
 ```
 
 ```bash
-rm -rf ~/Applications/Purrcent.app ~/Library/LaunchAgents/local.purrcent.plist
+rm -rf ~/Applications/Meowter.app ~/Library/LaunchAgents/local.meowter.plist
 ```
 
 ## 工作流程
